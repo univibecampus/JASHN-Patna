@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JASHN | Restaurant, Cafe & Banquet — Patna</title>
+  <meta name="description" content="Experience royal North Indian fine dining, a vibrant specialty cafe, and grand banquet celebrations at Shanti Palace, Saguna Khagaul Rd, Kaliket Nagar, Patna." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg-obsidian: #0A0908;
+      --bg-card: #141210;
+      --bg-elevated: #1C1915;
+      --gold: #D4AF37;
+      --gold-light: #F3D97A;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #FAF7F2;
+      --text-muted: #B8B0A4;
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --veg: #22C55E;
+      --nonveg: #EF4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 72px; /* space for mobile sticky bar */
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-alt {
+      background: rgba(20, 18, 16, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0A0908;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-outline {
+      background: rgba(10, 9, 8, 0.55);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .btn-whatsapp {
+      background: #16A34A;
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803D;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 0;
+      background: rgba(10, 9, 8, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+    }
+
+    .brand-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #DDD5C7;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .nav-phone i {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.3rem;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 7.5rem 0 4rem;
+      background:
+        linear-gradient(90deg, rgba(10, 9, 8, 0.88) 0%, rgba(10, 9, 8, 0.68) 55%, rgba(10, 9, 8, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.82);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.06;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #D7CFC2;
+      max-width: 560px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.75rem;
+    }
+
+    /* Hero Bottom Info Strip */
+    .hero-info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 600px;
+    }
+
+    .hero-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hero-info-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hero-info-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Experience Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.65rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .pillar-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      font-size: 1.35rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .pillar-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Filterable Menu */
+    .menu-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.58rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0A0908;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-subtle);
+    }
+
+    .menu-card.hidden {
+      display: none;
+    }
+
+    .menu-img-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .menu-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 9, 8, 0.05) 40%, rgba(10, 9, 8, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .img-fallback {
+      color: var(--gold);
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+
+    .diet-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(10, 9, 8, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .diet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .diet-veg .diet-dot { background: var(--veg); }
+    .diet-nonveg .diet-dot { background: var(--nonveg); }
+
+    .price-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(10, 9, 8, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .menu-body {
+      padding: 1.25rem 1.3rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .menu-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Banquet Section */
+    .banquet-box {
+      background:
+        linear-gradient(115deg, rgba(10, 9, 8, 0.94) 45%, rgba(10, 9, 8, 0.65) 100%),
+        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 2.75rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .banquet-features {
+      list-style: none;
+      margin: 1.4rem 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: #E7DFD3;
+    }
+
+    .banquet-features i {
+      color: var(--gold);
+      margin-right: 0.45rem;
+    }
+
+    .banquet-stats {
+      background: rgba(20, 18, 16, 0.86);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 0.85rem;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stat-row span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .stat-row strong {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+    }
+
+    /* Booking & Location Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #DDD5C7;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0D0B0A;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .booking-confirm {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86EFAC;
+      font-size: 0.88rem;
+    }
+
+    /* Dark Mode Map Embed */
+    .map-wrapper {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      height: 300px;
+      margin-bottom: 1.15rem;
+      background: var(--bg-elevated);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: invert(90%) hue-rotate(180deg) contrast(92%) saturate(85%);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      color: var(--text-muted);
+    }
+
+    .info-item i {
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+
+    .info-item strong {
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 9, 8, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 0.7rem 1rem;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 769px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .pillars-grid,
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .banquet-box,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-sticky-bar {
+        display: grid;
+      }
+
+      .pillars-grid,
+      .menu-grid,
+      .form-grid,
+      .banquet-features {
+        grid-template-columns: 1fr;
+      }
+
+      .banquet-box {
+        padding: 2rem 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-name">JASHN</span>
+        <span class="brand-sub">Restaurant • Cafe • Banquet</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#menu">Menu</a>
+        <a href="#banquet">Banquet</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#location">Location</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="tel:+919279538592" class="nav-phone">
+          <i class="fa-solid fa-phone"></i> 092795 38592
+        </a>
+        <a href="#reserve" class="btn btn-gold nav-cta">
+          Book a Table
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="rating-pill">
+          <i class="fa-solid fa-star"></i>
+          <span>4.6&#9733; Rated &bull; 3,000+ Happy Guests &bull; Patna</span>
+        </div>
+
+        <h1 class="hero-title">
+          Celebrate Taste,
+          <em>Crafted with Elegance</em>
+        </h1>
+
+        <p class="hero-desc">
+          Experience royal North Indian fine dining, a vibrant specialty cafe, and grand banquet celebrations — all under one roof at Shanti Palace, Saguna Khagaul Rd, Kaliket Nagar, Patna.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#reserve" class="btn btn-gold">
+            <i class="fa-solid fa-calendar-check"></i> Reserve a Table
+          </a>
+          <a href="#menu" class="btn btn-outline">
+            <i class="fa-solid fa-utensils"></i> Explore Menu
+          </a>
+          <a href="tel:+919279538592" class="btn btn-outline">
+            <i class="fa-solid fa-phone"></i> 092795 38592
+          </a>
+        </div>
+
+        <!-- Bottom Info Strip -->
+        <div class="hero-info-strip">
+          <div class="hero-info-item">
+            <span class="hero-info-label">Open Daily</span>
+            <span class="hero-info-value">12:00 PM – 11:45 PM</span>
+          </div>
+          <div class="hero-info-item">
+            <span class="hero-info-label">Location</span>
+            <span class="hero-info-value">Kaliket Nagar, Patna</span>
+          </div>
+          <div class="hero-info-item">
+            <span class="hero-info-label">Floors</span>
+            <span class="hero-info-value">2nd &amp; 3rd Floor, Shanti Palace</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Pillars -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">The Experience</span>
+          <h2 class="section-title">Three Experiences, One Destination</h2>
+          <p class="section-subtitle">Whether it's a family dinner, an evening coffee, or a 300-guest celebration, Jashn brings elegance to every moment.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="fa-solid fa-utensils"></i></div>
+            <h3>Fine Dining Restaurant</h3>
+            <p>Authentic Mughlai, North Indian, Tandoor, and Pan-Asian dishes plated fresh in warm ambient lighting.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="fa-solid fa-mug-hot"></i></div>
+            <h3>Artisan Cafe</h3>
+            <p>Signature cold coffees, mocktails, wood-fired bites, and desserts designed for relaxed conversations.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <h3>Grand Banquet</h3>
+            <p>Air-conditioned event space with custom catering menus, stage decor, and dedicated hospitality staff.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Menu with Photography -->
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Signature Menu</span>
+          <h2 class="section-title">Curated Plates &amp; Brews</h2>
+          <p class="section-subtitle">Sample highlights from our kitchen and cafe bar. Prices shown are indicative demo rates.</p>
+        </div>
+
+        <div class="menu-filters" role="tablist" aria-label="Menu Categories">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="starters">Starters</button>
+          <button class="filter-btn" data-filter="mains">Main Course</button>
+          <button class="filter-btn" data-filter="cafe">Cafe &amp; Drinks</button>
+          <button class="filter-btn" data-filter="desserts">Desserts</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- 1 -->
+          <article class="menu-card" data-category="starters">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-veg"><span class="diet-dot"></span> VEG</span>
+              <span class="price-pill">₹340</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80" alt="Paneer Tikka Angara" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-utensils img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Starters</span>
+              <h3>Paneer Tikka Angara</h3>
+              <p>Char-grilled cottage cheese marinated in smoked curd, Kashmiri chilli, and aromatic tandoor spices.</p>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="menu-card" data-category="starters">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-nonveg"><span class="diet-dot"></span> NON-VEG</span>
+              <span class="price-pill">₹420</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80" alt="Murgh Malai Kebab" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-utensils img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Starters</span>
+              <h3>Murgh Malai Kebab</h3>
+              <p>Melt-in-mouth chicken morsels glazed in cream, cashew paste, cardamom, and roasted over charcoal.</p>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="menu-card" data-category="mains">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-nonveg"><span class="diet-dot"></span> NON-VEG</span>
+              <span class="price-pill">₹480</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80" alt="Jashn Special Butter Chicken" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-utensils img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Main Course</span>
+              <h3>Jashn Special Butter Chicken</h3>
+              <p>Tandoori chicken simmered in a velvety tomato-butter gravy finished with kasuri methi and fresh cream.</p>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="menu-card" data-category="mains">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-veg"><span class="diet-dot"></span> VEG</span>
+              <span class="price-pill">₹380</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80" alt="Royal Dal Makhani" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-utensils img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Main Course</span>
+              <h3>Royal Dal Makhani</h3>
+              <p>Slow-cooked overnight black lentils enriched with white butter, garlic, and smoky charcoal finish.</p>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="menu-card" data-category="mains">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-nonveg"><span class="diet-dot"></span> NON-VEG</span>
+              <span class="price-pill">₹490</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80" alt="Awadhi Dum Biryani" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-utensils img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Main Course</span>
+              <h3>Awadhi Dum Biryani</h3>
+              <p>Aged basmati rice layered with saffron, caramelized onions, fresh mint, and slow-cooked spiced chicken.</p>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="menu-card" data-category="cafe">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-veg"><span class="diet-dot"></span> VEG</span>
+              <span class="price-pill">₹220</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Hazelnut Cold Coffee" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-mug-hot img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Cafe &amp; Drinks</span>
+              <h3>Hazelnut Cold Coffee</h3>
+              <p>Double-shot espresso blended with chilled milk, roasted hazelnut syrup, and whipped cream topping.</p>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="menu-card" data-category="cafe">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-veg"><span class="diet-dot"></span> VEG</span>
+              <span class="price-pill">₹190</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" alt="Citrus Mint Mojito" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-martini-glass-citrus img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Cafe &amp; Drinks</span>
+              <h3>Citrus Mint Mojito</h3>
+              <p>Refreshing muddled garden mint, fresh lime juice, sparkling soda, and a hint of sweet citrus.</p>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="menu-card" data-category="desserts">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-veg"><span class="diet-dot"></span> VEG</span>
+              <span class="price-pill">₹260</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Sizzling Brownie with Ice Cream" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-cake-candles img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Desserts</span>
+              <h3>Sizzling Chocolate Brownie</h3>
+              <p>Warm walnut fudge brownie served on a hot skillet with vanilla bean ice cream and molten chocolate sauce.</p>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="menu-card" data-category="desserts">
+            <div class="menu-img-wrap">
+              <span class="diet-badge diet-veg"><span class="diet-dot"></span> VEG</span>
+              <span class="price-pill">₹180</span>
+              <img loading="lazy" src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80" alt="Warm Gulab Jamun" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <i class="fa-solid fa-utensils img-fallback" style="display:none;"></i>
+            </div>
+            <div class="menu-body">
+              <span class="menu-cat">Desserts</span>
+              <h3>Shahi Gulab Jamun</h3>
+              <p>Golden khoya dumplings steeped in saffron-cardamom sugar syrup, garnished with toasted pistachios.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand Banquet Section -->
+    <section class="section" id="banquet">
+      <div class="container">
+        <div class="banquet-box">
+          <div>
+            <span class="section-tag">Grand Banquet Hall</span>
+            <h2 class="section-title">Host Unforgettable Celebrations</h2>
+            <p class="section-subtitle">
+              Ideal for engagements, receptions, birthday parties, anniversaries, and corporate dinners in Patna.
+            </p>
+            <ul class="banquet-features">
+              <li><i class="fa-solid fa-circle-check"></i> Custom Veg &amp; Non-Veg Buffets</li>
+              <li><i class="fa-solid fa-circle-check"></i> Stage &amp; Floral Decor Setup</li>
+              <li><i class="fa-solid fa-circle-check"></i> Dedicated Event Coordinator</li>
+              <li><i class="fa-solid fa-circle-check"></i> Sound System &amp; Parking</li>
+            </ul>
+            <a
+              href="https://wa.me/919279538592?text=Hi%20Jashn%20Patna%2C%20I%20would%20like%20a%20quote%20for%20the%20Grand%20Banquet%20Hall."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+            >
+              <i class="fa-brands fa-whatsapp"></i> Get Banquet Quote
+            </a>
+          </div>
+
+          <div class="banquet-stats">
+            <div class="stat-row">
+              <span>Event Types</span>
+              <strong>Weddings &amp; Corporate</strong>
+            </div>
+            <div class="stat-row">
+              <span>Dining Style</span>
+              <strong>Buffet / Live Counters</strong>
+            </div>
+            <div class="stat-row">
+              <span>Ambience</span>
+              <strong>Fully AC &amp; Luxury Decor</strong>
+            </div>
+            <div class="stat-row">
+              <span>Booking</span>
+              <strong>Instant WhatsApp Enquiry</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation & Location -->
+    <section class="section section-alt" id="reserve">
+      <div class="container">
+        <div class="split-grid">
+          <!-- WhatsApp Table Booking -->
+          <div class="card-panel">
+            <span class="section-tag">Instant Booking</span>
+            <h2 class="section-title" style="font-size: 2rem;">Reserve a Table</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+              Select your details below to send your table request directly on WhatsApp.
+            </p>
+
+            <form id="bookingForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="guestName">Full Name</label>
+                  <input type="text" id="guestName" placeholder="e.g. Rahul Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="guestCount">Guests</label>
+                  <select id="guestCount" required>
+                    <option value="2 Guests">2 Guests</option>
+                    <option value="4 Guests">4 Guests</option>
+                    <option value="6 Guests">6 Guests</option>
+                    <option value="8+ Guests (Family)">8+ Guests (Family)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bookDate">Date</label>
+                  <input type="date" id="bookDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="bookTime">Time Slot</label>
+                  <select id="bookTime" required>
+                    <option value="1:00 PM (Lunch)">1:00 PM (Lunch)</option>
+                    <option value="2:30 PM (Lunch)">2:30 PM (Lunch)</option>
+                    <option value="7:00 PM (Dinner)">7:00 PM (Dinner)</option>
+                    <option value="8:30 PM (Dinner)">8:30 PM (Dinner)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="occasion">Occasion (Optional)</label>
+                <input type="text" id="occasion" placeholder="Birthday, Anniversary, Family Dinner..." />
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+                <i class="fa-brands fa-whatsapp"></i> Send Booking on WhatsApp
+              </button>
+
+              <div class="booking-confirm" id="bookingConfirm">
+                <i class="fa-solid fa-circle-check"></i> WhatsApp opened with your reservation details!
+              </div>
+            </form>
+          </div>
+
+          <!-- Location & Working Google Map -->
+          <div class="card-panel" id="location">
+            <span class="section-tag">Find Us</span>
+            <h2 class="section-title" style="font-size: 2rem;">Location &amp; Hours</h2>
+
+            <div class="map-wrapper">
+              <iframe
+                title="Jashn Restaurant Cafe & Banquet Patna Location"
+                src="https://maps.google.com/maps?q=Jashn+Restaurant+Cafe+%26+Banquet+Patna&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="info-list">
+              <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div><strong>Jashn Restaurant, Cafe &amp; Banquet</strong><br />2nd &amp; 3rd Floor, Shanti Palace, Saguna Khagaul Rd, Kaliket Nagar, Patna, Bihar</div>
+              </div>
+              <div class="info-item">
+                <i class="fa-solid fa-clock"></i>
+                <div><strong>Opening Hours:</strong> Daily, 12:00 PM – 11:45 PM</div>
+              </div>
+              <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div><strong>Phone / WhatsApp:</strong> <a href="tel:+919279538592" style="color: var(--gold-light);">092795 38592</a></div>
+              </div>
+            </div>
+
+            <a
+              href="https://maps.app.goo.gl/evBwhigmYvq5SMLA9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+              style="width: 100%;"
+            >
+              <i class="fa-solid fa-diamond-turn-right"></i> Get Directions on Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> <strong>JASHN</strong> — Restaurant, Cafe &amp; Banquet, Patna. Concept demo designed by <strong>Prashant Veer</strong>.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:+919279538592" class="btn btn-outline">
+      <i class="fa-solid fa-phone"></i> Call Now
+    </a>
+    <a href="#reserve" class="btn btn-gold">
+      <i class="fa-solid fa-calendar-check"></i> Book Table
+    </a>
+  </div>
+
+  <script>
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Default Date = Today
+    const dateInput = document.getElementById('bookDate');
+    if (dateInput) {
+      dateInput.value = new Date().toISOString().split('T')[0];
+    }
+
+    // Menu Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        menuCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 1-Tap WhatsApp Table Booking
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingConfirm = document.getElementById('bookingConfirm');
+
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        const guests = document.getElementById('guestCount').value;
+        const date = document.getElementById('bookDate').value;
+        const time = document.getElementById('bookTime').value;
+        const occasion = document.getElementById('occasion').value.trim();
+
+        let msg = `Hi Jashn Patna! I would like to reserve a table:\n` +
+                  `• Name: ${name}\n` +
+                  `• Guests: ${guests}\n` +
+                  `• Date: ${date}\n` +
+                  `• Time: ${time}`;
+        if (occasion) {
+          msg += `\n• Occasion: ${occasion}`;
+        }
+
+        const whatsappUrl = `https://wa.me/919279538592?text=${encodeURIComponent(msg)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        bookingConfirm.style.display = 'block';
+      });
+    }
+  </script>
+</body>
+</html>
